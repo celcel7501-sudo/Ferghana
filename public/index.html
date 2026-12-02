@@ -26,8 +26,46 @@
       style="border: none; width:100%; height:420px"
       src="https://player.ausha.co/?color=%23b6823d&dark=true&multishow=true&playerId=ausha-SyNH&playlist=true&showId=QglpnHX86lM7&v=3"
     ></iframe>
+
+    <section class="voice-panel" aria-labelledby="voice-title">
+      <div class="voice-panel__intro">
+        <h2 id="voice-title">Hôte vocal</h2>
+        <p>
+          Parlez en français avec Grok Voice pour découvrir Ferghana, poser une
+          question sur un épisode, ou demander par où commencer.
+        </p>
+      </div>
+
+      <div id="voice-transcript" class="voice-transcript" aria-live="polite"></div>
+      <p id="voice-error" class="voice-error" hidden></p>
+
+      <form id="voice-composer" class="voice-composer" autocomplete="off">
+        <label class="sr-only" for="voice-input">Message à l’hôte</label>
+        <input
+          id="voice-input"
+          type="text"
+          enterkeyhint="send"
+          placeholder="Parlez à l’hôte Ferghana…"
+        />
+        <button
+          id="voice-action"
+          type="submit"
+          class="voice-action"
+          aria-label="Démarrer ou arrêter l’hôte vocal"
+          aria-pressed="false"
+          data-phase="idle"
+          title="Démarrer l’hôte vocal"
+        ></button>
+        <span id="voice-sr-status" class="sr-only" role="status"></span>
+      </form>
+      <p class="voice-hint">
+        Casque recommandé. L’icône en forme d’onde lance la conversation vocale ;
+        un texte tapé part dans la session en cours.
+      </p>
+    </section>
   </main>
 
   <script src="https://player.ausha.co/ausha-player.js"></script>
+  <script src="/voice.js" defer></script>
 </body>
 </html>
